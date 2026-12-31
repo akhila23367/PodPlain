@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PodPlain - Podcast Jargon Explainer</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="logo">🎙️</span>
+        <div>
+          <h1>PodPlain</h1>
+          <p id="videoTitle" class="video-title">Open a YouTube podcast to start</p>
+        </div>
+      </div>
+      <span id="statusBadge" class="status-badge idle">Idle</span>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="live">Live</button>
+      <button class="tab" data-tab="history">History <span id="historyCount" class="count-pill">0</span></button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </nav>
+
+    <!-- LIVE TAB -->
+    <main id="tab-live" class="tab-content active">
+      <section class="explain-card" id="explainCard">
+        <div class="explain-header">
+          <span class="label">Simple Explanation</span>
+          <button id="explainSentenceBtn" class="btn-small" title="Explain the current sentence in simple words">
+            Explain Sentence
+          </button>
+        </div>
+
+        <div id="explainBody" class="explain-body">
+          <p class="placeholder">
+            Play any YouTube podcast. Heavy terminology will be explained here automatically, or click any word in the transcript below.
+          </p>
+        </div>
+      </section>
+
+      <section class="quick-ask">
+        <input
+          type="text"
+          id="manualInput"
+          placeholder="Type a confusing word or phrase..."
+          autocomplete="off"
+        />
+        <button id="manualAskBtn" class="btn-primary">Explain</button>
+      </section>
+
+      <section class="transcript-section">
+        <div class="transcript-header">
+          <span>Live Transcript <small>(click any word to explain)</small></span>
+          <label class="auto-scroll-toggle">
+            <input type="checkbox" id="autoScrollCheck" checked />
+            Auto-scroll
+          </label>
+        </div>
+        <div id="transcriptList" class="transcript-list">
+          <div class="empty-transcript">
+            Waiting for YouTube video transcript...
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- HISTORY TAB -->
+    <main id="tab-history" class="tab-content">
+      <div class="history-toolbar">
+        <span>Explained Terms</span>
+        <button id="clearHistoryBtn" class="btn-small">Clear</button>
+      </div>
+      <div id="historyList" class="history-list">
+        <p class="placeholder">No terms explained yet.</p>
+      </div>
+    </main>
+
+    <!-- SETTINGS TAB -->
+    <main id="tab-settings" class="tab-content">
+      <div class="settings-form">
+        <div class="field">
+          <label for="providerSelect">Explanation Engine</label>
+          <select id="providerSelect">
+            <option value="free">Free Built-in (Wikipedia + Dictionary)</option>
+            <option value="gemini">Google Gemini (Best for sentence meaning)</option>
+            <option value="openai">OpenAI (GPT-4o-mini)</option>
+          </select>
+          <small class="hint">
+            Free mode works with no API key. Add a free Gemini key for full sentence-by-sentence context explanations.
+          </small>
+        </div>
+
+        <div class="field hidden" id="geminiKeyField">
+          <label for="geminiKeyInput">Gemini API Key</label>
+          <input type="password" id="geminiKeyInput" placeholder="AIza..." />
+        </div>
+
+        <div class="field hidden" id="openaiKeyField">
+          <label for="openaiKeyInput">OpenAI API Key</label>
+          <input type="password" id="openaiKeyInput" placeholder="sk-..." />
+        </div>
+
+        <div class="field">
+          <label for="levelSelect">Explanation Style</label>
+          <select id="levelSelect">
+            <option value="simple">Simple & Clear</option>
+            <option value="eli12">Super Simple (Explain like I'm 12)</option>
+            <option value="detailed">Detailed with Example</option>
+          </select>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="autoExplainCheck" checked />
+          <span>Auto-explain heavy terminology as I watch</span>
+        </label>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="pauseOnClickCheck" />
+          <span>Pause video when I click a word</span>
+        </label>
+
+        <button id="saveSettingsBtn" class="btn-primary full-width">Save Settings</button>
+        <p id="saveStatus" class="save-status"></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

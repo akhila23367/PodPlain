@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "PodPlain - YouTube Podcast Jargon Explainer",
+  "version": "1.0.0",
+  "description": "Listens to YouTube podcasts and explains heavy terminology and complex sentences in simple, easy-to-understand words right beside your video.",
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.openai.com/*",
+    "https://api.dictionaryapi.dev/*",
+    "https://en.wikipedia.org/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Open PodPlain Explainer"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
